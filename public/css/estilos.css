@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-color-1: #0f172a;
+    /* Dark slate blue */
+    --bg-color-2: #1e1b4b;
+    /* Deep violet */
+
+    --glass-bg: rgba(30, 41, 59, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    --primary-glow: #6366f1;
+    /* Indigo */
+    --secondary-glow: #a855f7;
+    /* Purple */
+    --accent-glow: #ec4899;
+    /* Pink */
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --btn-bg: rgba(99, 102, 241, 0.8);
+    --btn-hover: rgba(99, 102, 241, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-nav {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* Base Overrides */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Buttons */
+.btn-glow {
+    background: var(--btn-bg);
+    color: white;
+    border: none;
+    backdrop-filter: blur(4px);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    cursor: pointer;
+}
+
+.btn-glow:hover {
+    background: var(--btn-hover);
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+    transform: scale(1.05);
+    color: white;
+}
+
+/* Forms & Inputs */
+.form-control-glass {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-control-glass:focus {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: var(--primary-glow) !important;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.5) !important;
+    outline: none;
+}
+
+.form-control-glass::placeholder {
+    color: var(--text-muted);
+}
+
+label.glass-label {
+    color: #e2e8f0;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Tables */
+.table-glass {
+    color: var(--text-main);
+    width: 100%;
+}
+
+.table-glass th,
+.table-glass td {
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+}
+
+.table-glass th {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--glass-border) !important;
+    padding: 15px;
+}
+
+.table-glass td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.table-glass tbody tr {
+    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: default;
+}
+
+.table-glass tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    transform: scale(1.01);
+}
+
+/* Badges */
+.badge-neon-danger {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+}
+
+.badge-neon-warning {
+    background: rgba(245, 158, 11, 0.1) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+}
+
+.badge-neon-success {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.badge-neon-secondary {
+    background: rgba(148, 163, 184, 0.1) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Avatar Professional */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+    object-fit: cover;
+}
+
+/* Text glow */
+.text-glow {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Login specific overrides */
+body.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.login-glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow), 0 0 50px rgba(99, 102, 241, 0.2);
+    width: 100%;
+    max-width: 400px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilo para iconos y pequeños links */
+.text-accent {
+    color: var(--primary-glow);
+}
